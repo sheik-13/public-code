@@ -1,0 +1,49 @@
+You said:
+this steps are donw
+You said:
+kops create cluster \
+  --name=${NAME} \
+  --state=${KOPS_STATE_STORE} \
+  --zones=us-east-1a \
+  --node-count=2 \
+  --node-size=t3.medium \
+  --control-plane-size=t3.medium \
+  --dns-zone=myawsdomain.shop
+
+all resource has been created
+You said:
+root@ip-172-31-31-13:~# kops validate cluster --wait 10m
+Using cluster from kubectl context: k8s.myawsdomain.shop
+
+Validating cluster k8s.myawsdomain.shop
+
+INSTANCE GROUPS
+NAME                            ROLE            MACHINETYPE     MIN     MAX     SUBNETS
+control-plane-us-east-1a        ControlPlane    t3.medium       1       1       us-east-1a
+nodes-us-east-1a                Node            t3.medium       2       2       us-east-1a
+
+NODE STATUS
+NAME                    ROLE            READY
+i-04c9660ca49c65d35     node            True
+i-055335ae3e63ca7d7     control-plane   True
+i-098ac9b95e8c680cf     node            True
+
+Your cluster k8s.myawsdomain.shop is ready
+root@ip-172-31-31-13:~#
+
+Your cluster k8s.myawsdomain.shop is ready
+root@ip-172-31-31-13:~# kubectl get nodes
+NAME                  STATUS   ROLES           AGE   VERSION
+i-04c9660ca49c65d35   Ready    node            27m   v1.34.0
+i-055335ae3e63ca7d7   Ready    control-plane   29m   v1.34.0
+i-098ac9b95e8c680cf   Ready    node            27m   v1.34.0
+root@ip-172-31-31-13:~#
+
+
+
+You said:
+its already getting late shall we wind up and continue tomorrow with all the cluster yaml file and deploy them into cluster
+You said:
+man how to  down the cluster because it will charge me more
+You said:
+i have deleted the cluster shall we up tomorrow and write the all yaml file and going to full deployment
